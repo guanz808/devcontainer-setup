@@ -1,0 +1,42 @@
+{
+  "name": "Personal Dev Container",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": false,
+      "upgradePackages": true
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12",
+      "installTools": true
+    }
+  },
+  "mounts": [
+    "source=personal-gh-config,target=/home/vscode/.config/gh,type=volume",
+    "source=personal-git-config,target=/home/vscode/.gitconfig-data,type=volume"
+  ],
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.pylance",
+        "GitHub.copilot",
+        "eamodio.gitlens",
+        "ms-python.black-formatter"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "editor.formatOnSave": true,
+        "files.eol": "\n",
+        "git.autofetch": true,
+        "git.autorefresh": true,
+        "git.autoRepositoryDetection": true,
+        "git.openRepositoryInParentFolders": "always",
+        "git.ignoredRepositories": [],
+        "git.repositoryScanIgnoredFolders": []
+      }
+    }
+  }
+}
